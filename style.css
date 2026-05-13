@@ -1,0 +1,152 @@
+:root {
+    --primary-blue: #00f2ff;
+    --medical-green: #00ffaa;
+    --critical-red: #ff3366;
+    --glass-bg: rgba(0, 20, 40, 0.85);
+    --neon-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Rajdhani', sans-serif;
+    color: #fff;
+    user-select: none;
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--primary-blue);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--neon-shadow);
+    pointer-events: auto;
+    max-width: 500px;
+    width: 90%;
+    animation: panelAppear 0.5s ease-out;
+}
+
+@keyframes panelAppear {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.glow-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    margin: 0;
+    color: var(--primary-blue);
+    text-shadow: 0 0 20px rgba(0, 242, 255, 0.8);
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--medical-green);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.instructions {
+    text-align: left;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+button {
+    background: transparent;
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    background: var(--primary-blue);
+    color: #000;
+    box-shadow: 0 0 30px var(--primary-blue);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.critical-text {
+    color: var(--critical-red);
+    text-shadow: 0 0 15px var(--critical-red);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+}
+
+.stats {
+    font-size: 1.5rem;
+    margin: 20px 0;
+    color: var(--medical-green);
+}
+
+/* VR HUD CSS (for HTMLMesh or Canvas rendering) */
+.hud-container {
+    width: 512px;
+    height: 256px;
+    background: rgba(0, 10, 20, 0.7);
+    border: 4px solid var(--primary-blue);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.hud-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label {
+    font-size: 24px;
+    color: var(--primary-blue);
+}
+
+.value {
+    font-size: 32px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.bar-bg {
+    width: 300px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--primary-blue);
+}
+
+.bar-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--medical-green);
+    box-shadow: 0 0 10px var(--medical-green);
+    transition: width 0.3s ease;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Med-Dodge VR: Medical Training Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="ui-overlay">
+        <div id="start-screen" class="glass-panel">
+            <h1 class="glow-text">MED-DODGE VR</h1>
+            <p class="subtitle">Advanced Medical Burn Training Simulation</p>
+            <div class="instructions">
+                <p>• Dodge incoming training spheres</p>
+                <p>• Observe medical burn patients</p>
+                <p>• Survive the training protocol</p>
+            </div>
+            <button id="start-button">INITIALIZE SESSION</button>
+        </div>
+
+        <div id="game-over-screen" class="glass-panel hidden">
+            <h2 class="critical-text">PROTOCOL TERMINATED</h2>
+            <div class="stats">
+                <p>Survival Time: <span id="final-time">0</span>s</p>
+                <p>Dodges: <span id="final-dodges">0</span></p>
+                <p>Score: <span id="final-score">0</span></p>
+            </div>
+            <button id="restart-button">REINITIALIZE</button>
+        </div>
+    </div>
+
+    <!-- VR HUD Template (will be injected into 3D scene) -->
+    <div id="vr-hud-template" style="display: none;">
+        <div class="hud-container">
+            <div class="hud-stat">
+                <span class="label">HEALTH</span>
+                <div class="bar-bg"><div id="health-bar" class="bar-fill"></div></div>
+            </div>
+            <div class="hud-stat">
+                <span class="label">SCORE</span>
+                <span id="score-display" class="value">0000</span>
+            </div>
+            <div class="hud-stat">
+                <span class="label">TIME</span>
+                <span id="time-display" class="value">00:00</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
